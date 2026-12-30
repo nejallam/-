@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">ميزانيتي</string>
+    <string name="app_tagline">تدبير الميزانية الشهرية بالصوت فقط</string>
+    <string name="auth_welcome_title">أهلاً بك في ميزانيتي</string>
+    <string name="auth_welcome_subtitle">تحدث بمشترياتك ومتطلباتك، وسيقوم التطبيق بحساب مصروفك الشهري وتقسيمه تلقائياً حسب الأصناف.</string>
+    <string name="auth_feature_voice">إدخال صوتي ذكي</string>
+    <string name="auth_feature_categories">تصنيف تلقائي للمشتريات</string>
+    <string name="auth_feature_cloud">حفظ سحابي آمن</string>
+    <string name="auth_google_button">المتابعة باستخدام Google</string>
+    <string name="auth_error_generic">تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى.</string>
+
+    <string name="nav_voice">الصوت</string>
+    <string name="nav_categories">الأصناف</string>
+    <string name="nav_history">السجل</string>
+
+    <string name="voice_tap_to_speak">اضغط وتحدث بمشترياتك</string>
+    <string name="voice_listening">جاري الاستماع إليك…</string>
+    <string name="voice_analyzing">جاري تحليل وتصنيف المصاريف…</string>
+    <string name="voice_tap_to_stop">اضغط للإيقاف</string>
+    <string name="voice_permission_required">يتطلب التطبيق إذن الميكروفون للاستماع إلى مشترياتك بالصوت.</string>
+    <string name="voice_permission_button">تفعيل الميكروفون</string>
+    <string name="voice_unavailable">التعرف على الصوت غير متاح مباشرة على هذا الجهاز، يمكنك استخدام نافذة الصوت للنظام.</string>
+    <string name="voice_system_dialog_button">التحدث عبر صوت النظام</string>
+
+    <string name="summary_spent">المصروف</string>
+    <string name="summary_remaining">المتبقي</string>
+    <string name="summary_budget">الميزانية</string>
+    <string name="summary_over_budget">تجاوزت الميزانية بمقدار</string>
+    <string name="summary_speak_status">قراءة الملخص صوتياً</string>
+
+    <string name="recent_entries_title">آخر ما سُجّل بالصوت</string>
+    <string name="empty_expenses_title">لا توجد مشتريات لهذا الشهر بعد</string>
+    <string name="empty_expenses_hint">اضغط على الميكروفون وقل مثلاً: اشتريت خضار وفواكه بـ 85</string>
+
+    <string name="categories_title">توزيع المصاريف حسب الأصناف</string>
+    <string name="requirements_title">متطلبات قادمة (قيد الانتظار)</string>
+    <string name="requirements_mark_purchased">تم الشراء</string>
+    <string name="requirements_empty">لا توجد متطلبات معلّقة حالياً</string>
+
+    <string name="history_title">سجل الشهر والتحليل الذكي</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_purchases">مشتريات</string>
+    <string name="filter_requirements">متطلبات</string>
+    <string name="ai_insight_title">ملخص الميزانية الذكي</string>
+    <string name="ai_insight_action">تحليل مصاريف الشهر</string>
+    <string name="ai_insight_loading">جاري إعداد التحليل الذكي…</string>
+
+    <string name="settings_title">إعدادات الصوت والميزانية</string>
+    <string name="settings_currency">العملة</string>
+    <string name="settings_dialect">لهجة التعرف على الصوت</string>
+    <string name="settings_tts">قراءة التأكيدات صوتياً</string>
+    <string name="settings_voice_budget_tip">لتغيير الميزانية، اضغط على الميكروفون وقل: حدد ميزانية الشهر 5000</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="close">إغلاق</string>
+    <string name="delete">حذف</string>
+    <string name="undo">تراجع</string>
+    <string name="deleted_item">تم حذف العملية</string>
+    <string name="retry">إعادة المحاولة</string>
+
+    <string name="cat_food">طعام وبقالة</string>
+    <string name="cat_bills">فواتير وخدمات</string>
+    <string name="cat_transport">مواصلات ووقود</string>
+    <string name="cat_home">سكن ومنزل</string>
+    <string name="cat_health">صحة وصيدلية</string>
+    <string name="cat_shopping">ملابس وتسوّق</string>
+    <string name="cat_entertainment">ترفيه ومطاعم</string>
+    <string name="cat_other">متطلبات أخرى</string>
+</resources>

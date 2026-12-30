@@ -1,0 +1,6 @@
+{
+  "name": "ميزانيتي",
+  "description": "تطبيق لتدبير الميزانية الشهرية بالصوت فقط، يستمع لإدخال المشتريات والمتطلبات، يحسب المصروف الشهري ويصنفها تلقائياً حسب أصناف متعددة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

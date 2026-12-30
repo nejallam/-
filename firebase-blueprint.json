@@ -1,0 +1,142 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User-scoped monthly budget defaults, currency, and voice recognition locale.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID owning these preferences."
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Default monthly budget limit (>= 0, <= 100000000)."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Display currency symbol (1..12 chars)."
+        },
+        "voiceLocale": {
+          "type": "string",
+          "description": "Arabic speech recognition BCP-47 locale tag (e.g., ar-SA, ar-MA, ar-EG)."
+        },
+        "ttsEnabled": {
+          "type": "boolean",
+          "description": "Whether spoken Arabic voice confirmations are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "monthlyBudget", "currency", "voiceLocale", "ttsEnabled", "createdAt", "updatedAt"]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Per-month budget target keyed by YYYY-MM.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID owning this monthly budget."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Month identifier matching YYYY-MM."
+        },
+        "budgetLimit": {
+          "type": "number",
+          "description": "Budget limit for this month (>= 0, <= 100000000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "monthKey", "budgetLimit", "createdAt", "updatedAt"]
+    },
+    "ExpenseEntry": {
+      "title": "ExpenseEntry",
+      "description": "A voice-captured purchase or upcoming requirement assigned to a spending category.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID owning this expense entry."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short Arabic description of the item or requirement (1..120 chars)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amount spent or estimated cost (>= 0, <= 10000000)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["FOOD", "BILLS", "TRANSPORT", "HOME", "HEALTH", "SHOPPING", "ENTERTAINMENT", "OTHER"],
+          "description": "Spending category key."
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["PURCHASE", "REQUIREMENT"],
+          "description": "Whether this entry is a completed purchase or a planned requirement."
+        },
+        "purchased": {
+          "type": "boolean",
+          "description": "True when bought and counted in spent totals."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Month bucket matching YYYY-MM."
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Optional original spoken Arabic phrase (0..500 chars)."
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Optional store or purchase place name (0..80 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "amount", "category", "entryType", "purchased", "monthKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Per-user settings document (preferences)."
+    },
+    "/users/{userId}/budgets/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "Per-user monthly budget target documents keyed by YYYY-MM."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseEntry" },
+      "description": "Per-user voice-recorded purchases and requirements."
+    }
+  }
+}
